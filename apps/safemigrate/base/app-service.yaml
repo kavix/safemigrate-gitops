@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: safemigrate-app
+spec:
+  selector:
+    app.kubernetes.io/name: safemigrate-app
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

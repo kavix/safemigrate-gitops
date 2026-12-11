@@ -1,0 +1,10 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: safemigrate-backend
+spec:
+  template:
+    spec:
+      containers:
+        - name: backend
+          image: ghcr.io/kavix/safemigrate-api:0.1.0

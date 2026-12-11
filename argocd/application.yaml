@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: safemigrate-prod
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/kavix/safemigrate-gitops.git
+    targetRevision: main
+    path: apps/safemigrate/overlays/prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: safemigrate
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

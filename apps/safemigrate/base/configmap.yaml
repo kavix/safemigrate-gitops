@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: safemigrate-config
+data:
+  SAFEMIGRATE_ENV: production
+  SAFEMIGRATE_RATE_LIMIT_PER_MIN: "30"
+  SAFEMIGRATE_API_URL: http://safemigrate-backend:8000

@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: safemigrate
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: safemigrate.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: safemigrate-app
+                port:
+                  name: http

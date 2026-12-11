@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: safemigrate-config
+data:
+  SAFEMIGRATE_ENV: production
+  SAFEMIGRATE_API_URL: http://prod-safemigrate-backend:8000
